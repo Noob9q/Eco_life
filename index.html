@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сайт про переработку пластика в Алматы. Найди место переработки и поговори с AI ассистентом.">
+    <title>Переработка Пластика - Алматы</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Пропуск к основному контенту для читателей экрана -->
+    <a href="#main-content" class="skip-link">Перейти к основному контенту</a>
+
+    <!-- Шапка сайта -->
+    <header role="banner">
+        <div class="header-content">
+            <h1>♻️ Переработка Пластика</h1>
+            <p class="subtitle">Давайте спасать планету вместе в Алматы</p>
+        </div>
+        <div class="accessibility-controls">
+            <button id="audio-toggle" aria-label="Включить/выключить аудио описания" title="Аудио описания">
+                🔊 Аудио
+            </button>
+            <button id="text-size-increase" aria-label="Увеличить размер текста" title="Увеличить текст">
+                A+
+            </button>
+            <button id="text-size-decrease" aria-label="Уменьшить размер текста" title="Уменьшить текст">
+                A-
+            </button>
+            <button id="theme-toggle" aria-label="Переключить между светлой и темной темой" title="Ночной режим">
+                🌙 Ночь
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Основная информация -->
+        <section aria-labelledby="about-heading">
+            <h2 id="about-heading">Почему переработка пластика важна?</h2>
+            <div class="section-content">
+                <div class="image-container">
+                    <svg class="illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация пластиковых бутылок">
+                        <circle cx="50" cy="80" r="20" fill="#3498db"/>
+                        <rect x="40" y="100" width="20" height="40" fill="#3498db"/>
+                        <circle cx="150" cy="80" r="20" fill="#e74c3c"/>
+                        <rect x="140" y="100" width="20" height="40" fill="#e74c3c"/>
+                        <circle cx="100" cy="60" r="18" fill="#2ecc71"/>
+                        <rect x="91" y="78" width="18" height="45" fill="#2ecc71"/>
+                        <text x="100" y="160" text-anchor="middle" font-size="12" fill="#666">Пластик</text>
+                    </svg>
+                </div>
+                <div class="info-box">
+                    <p>Пластик является одной из основных проблем окружающей среды. Каждый год миллионы тонн пластика попадают на свалки и в океаны.</p>
+                    <p><strong>Факты:</strong></p>
+                    <ul>
+                        <li>Пластик разлагается 400+ лет</li>
+                        <li>Только 9% пластика переработано</li>
+                        <li>Переработка экономит энергию и ресурсы</li>
+                    </ul>
+                </div>
+            </div>
+            <button id="play-intro" class="audio-button" aria-label="Прослушать информацию о пластике" title="Прослушать">
+                🔊 Слушать описание
+            </button>
+            <span class="sr-only" id="intro-text">
+                Пластик является одной из основных проблем окружающей среды. Каждый год миллионы тонн пластика попадают на свалки и в океаны. 
+                Пластик разлагается более 400 лет. Только 9 процентов пластика переработано в мире.
+            </span>
+        </section>
+
+        <!-- Секция поиска адресов -->
+        <section aria-labelledby="locations-heading">
+            <h2 id="locations-heading">📍 Где перерабатывают пластик в Алматы?</h2>
+            <button id="show-locations" class="primary-button" aria-label="Показать адреса мест переработки пластика">
+                Показать адреса переработки
+            </button>
+            <button id="clear-locations" class="secondary-button" aria-label="Скрыть список адресов" hidden>
+                Скрыть адреса
+            </button>
+
+            <div id="locations-list" class="locations-container" hidden role="region" aria-live="polite" aria-labelledby="locations-heading">
+                <p class="loading">Загрузка адресов...</p>
+            </div>
+
+            <div id="map-container" class="map-container" hidden>
+                <h3>Карта мест переработки</h3>
+                <p>На этой карте указаны основные центры переработки пластика в Алматы:</p>
+                <div id="map" class="map" role="region" aria-label="Карта мест переработки пластика в Алматы"></div>
+            </div>
+        </section>
+
+        <!-- Калькулятор цены за пластик -->
+        <section aria-labelledby="calculator-heading">
+            <h2 id="calculator-heading">💰 Калькулятор - Сколько тенге за пластик?</h2>
+            <div class="calculator">
+                <div class="calc-input-group">
+                    <label for="plastic-weight" class="calc-label">Вес пластика (кг):</label>
+                    <input type="number" id="plastic-weight" class="calc-input" placeholder="Введи вес в килограммах" min="0" step="0.1" value="1" aria-label="Введи вес пластика в килограммах">
+                </div>
+                <div class="calc-info">
+                    <p><strong>Цена за 1 кг:</strong> <span class="price">1400 тг</span></p>
+                </div>
+                <div class="calc-result">
+                    <p><strong>Всего к получению:</strong></p>
+                    <p class="result-amount"><span id="total-price">1400</span> тг</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Ассистент -->
+        <section aria-labelledby="chatbot-heading">
+            <h2 id="chatbot-heading">🤖 AI Ассистент - Задавай вопросы о пластике</h2>
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="История разговора с ассистентом">
+                    <div class="message bot-message">
+                        <strong>Ассистент:</strong> Привет! Я AI помощник. Задавай мне вопросы про пластик и переработку! 
+                        <button class="play-audio-btn" aria-label="Прослушать ответ ассистента">🔊</button>
+                    </div>
+                </div>
+                <div class="chat-input-group">
+                    <label for="user-input" class="sr-only">Введи свой вопрос:</label>
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        placeholder="Твой вопрос о пластике..." 
+                        aria-label="Поле для введения вопроса ассистенту"
+                        accesskey="q"
+                    >
+                    <button id="send-btn" class="send-button" aria-label="Отправить вопрос ассистенту">
+                        Отправить
+                    </button>
+                </div>
+                <p class="hint">💡 Спроси: "Что такое пластик?", "Как переработать?", "Где сдать пластик?"</p>
+            </div>
+        </section>
+
+        <!-- Инструкция по переработке -->
+        <section aria-labelledby="howto-heading">
+            <h2 id="howto-heading">📝 Как правильно сортировать пластик</h2>
+            <div class="instructions">
+                <div class="instruction-item">
+                    <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Икономка ПЭТ пластика">
+                        <circle cx="50" cy="50" r="40" fill="#3498db" opacity="0.2" stroke="#3498db" stroke-width="2"/>
+                        <circle cx="50" cy="35" r="12" fill="#3498db"/>
+                        <rect x="42" y="50" width="16" height="35" fill="#3498db"/>
+                        <text x="50" y="92" text-anchor="middle" font-weight="bold" font-size="14" fill="#333">ПЭТ</text>
+                    </svg>
+                    <h3>1️⃣ ПЭТ-пластик (тип 1)</h3>
+                    <p>Пластиковые бутылки для напитков, контейнеры для пищи</p>
+                    <button class="play-audio-btn" aria-label="Прослушать информацию о ПЭТ-пластике" data-type="pet">🔊</button>
+                    <button class="show-text-btn" aria-label="Показать полную информацию о ПЭТ-пластике" data-type="pet">📖</button>
+                </div>
+                <div class="instruction-item">
+                    <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Икономка ПЭНД пластика">
+                        <circle cx="50" cy="50" r="40" fill="#e74c3c" opacity="0.2" stroke="#e74c3c" stroke-width="2"/>
+                        <path d="M 35 35 Q 50 20 65 35 L 65 70 Q 50 80 35 70 Z" fill="#e74c3c"/>
+                        <text x="50" y="92" text-anchor="middle" font-weight="bold" font-size="14" fill="#333">ПЭНД</text>
+                    </svg>
+                    <h3>2️⃣ ПЭНД-пластик (тип 2)</h3>
+                    <p>Молочные кувшины, сумки для покупок, контейнеры</p>
+                    <button class="play-audio-btn" aria-label="Прослушать информацию о ПЭНД-пластике" data-type="pend">🔊</button>
+                    <button class="show-text-btn" aria-label="Показать полную информацию о ПЭНД-пластике" data-type="pend">📖</button>
+                </div>
+                <div class="instruction-item">
+                    <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Икономка ПВХ пластика">
+                        <circle cx="50" cy="50" r="40" fill="#f39c12" opacity="0.2" stroke="#f39c12" stroke-width="2"/>
+                        <rect x="35" y="30" width="30" height="50" rx="5" fill="#f39c12"/>
+                        <line x1="50" y1="30" x2="50" y2="80" stroke="#fff" stroke-width="2"/>
+                        <text x="50" y="92" text-anchor="middle" font-weight="bold" font-size="14" fill="#333">ПВХ</text>
+                    </svg>
+                    <h3>3️⃣ ПВХ-пластик (тип 3)</h3>
+                    <p>Трубы, виниловые изделия, бутылки с маслом</p>
+                    <button class="play-audio-btn" aria-label="Прослушать информацию о ПВХ-пластике" data-type="pvh">🔊</button>
+                    <button class="show-text-btn" aria-label="Показать полную информацию о ПВХ-пластике" data-type="pvh">📖</button>
+                </div>
+                <div class="instruction-item">
+                    <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Икономка пленок">
+                        <circle cx="50" cy="50" r="40" fill="#9b59b6" opacity="0.2" stroke="#9b59b6" stroke-width="2"/>
+                        <path d="M 30 50 Q 50 30 70 50 Q 50 70 30 50" fill="#9b59b6" opacity="0.7"/>
+                        <path d="M 35 50 Q 50 40 65 50 Q 50 60 35 50" fill="#9b59b6"/>
+                        <text x="50" y="92" text-anchor="middle" font-weight="bold" font-size="14" fill="#333">ПЛЕНКА</text>
+                    </svg>
+                    <h3>4️⃣ ПЭНД-пластик (тип 4)</h3>
+                    <p>Пакеты, контейнеры для пищи, полиэтиленовые пленки</p>
+                    <button class="play-audio-btn" aria-label="Прослушать информацию о пленках" data-type="film">🔊</button>
+                    <button class="show-text-btn" aria-label="Показать полную информацию о пленках" data-type="film">📖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Статистика -->
+        <section aria-labelledby="stats-heading">
+            <h2 id="stats-heading">📊 Статистика переработки</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Перерабатываемо:</h3>
+                    <p class="stat-number">48%</p>
+                    <p>пластика в Алматы</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Центров переработки:</h3>
+                    <p class="stat-number">15+</p>
+                    <p>в городе</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Тонн в год:</h3>
+                    <p class="stat-number">2500+</p>
+                    <p>перерабатывается</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Экономия энергии:</h3>
+                    <p class="stat-number">60%</p>
+                    <p>при переработке</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно для показа информации о пластике -->
+    <div id="plastic-modal" class="modal" hidden role="dialog" aria-labelledby="modal-title" aria-modal="true">
+        <div class="modal-content">
+            <button id="modal-close" class="modal-close" aria-label="Закрыть окно">×</button>
+            <h2 id="modal-title">Информация о пластике</h2>
+            <div id="modal-body" class="modal-body"></div>
+            <button id="modal-read-btn" class="audio-button" aria-label="Прочитать текст вслух">🔊 Читать вслух</button>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer role="contentinfo">
+        <p>&copy; 2026 Проект "Переработка Пластика". Помоги спасти планету! ♻️</p>
+        <p class="accessibility-info">
+            <strong>Доступность:</strong> 
+            Этот сайт полностью доступен для людей с ограничениями по зрению и слуху. 
+            Используй кнопки аудио для прослушивания, используй клавишу Tab для навигации.
+        </p>
+    </footer>
+
+    <!-- Синтез речи и скрытые элементы -->
+    <div id="audio-output" class="sr-only" role="region" aria-live="assertive" aria-label="Аудио вывод"></div>
+
+    <!-- Скрытая информация о типах пластика -->
+    <div class="sr-only" id="plastic-info">
+        <div id="plastic-pet">
+            <h3>ПЭТ-пластик (Полиэтилентерефталат)</h3>
+            <p>ПЭТ - это самый распространенный пластик. Используется в бутылках для воды, сока, лимонадов и других напитков. Также применяется для упаковки пищевых продуктов.</p>
+            <p><strong>Как узнать:</strong> На дне бутылки видна цифра 1 или обозначение PET/PETE.</p>
+            <p><strong>Процесс переработки:</strong> Собранный пластик моется, сортируется, измельчается на хлопья, плавится и переходит в гранулы для производства новых изделий.</p>
+            <p><strong>Цена за переработку:</strong> 1400 тг за 1 кг</p>
+        </div>
+        <div id="plastic-pend">
+            <h3>ПЭНД-пластик (Полиэтилен низкого давления)</h3>
+            <p>ПЭНД плотнее чем полиэтилен высокого давления и используется в более требовательных приложениях. Встречается в молочных кувшинах, сумках для покупок, контейнерах для пищи.</p>
+            <p><strong>Как узнать:</strong> На изделии обозначена цифра 2 или HDPE/PEHD.</p>
+            <p><strong>Преимущества:</strong> Прочнее, чем ПЭТ, выдерживает повторное использование и переработку.</p>
+            <p><strong>Цена за переработку:</strong> 1400 тг за 1 кг</p>
+        </div>
+        <div id="plastic-pvh">
+            <h3>ПВХ-пластик (Поливинилхлорид)</h3>
+            <p>ПВХ - жесткий и долговечный пластик. Используется в строительстве (трубы, окна), электротехнике, виниловых изделиях и бутылках с маслом.</p>
+            <p><strong>Как узнать:</strong> На изделии обозначена цифра 3 или PVC.</p>
+            <p><strong>Внимание:</strong> При сжигании ПВХ выделяет вредные вещества, поэтому его переработка особенно важна.</p>
+            <p><strong>Цена за переработку:</strong> 1400 тг за 1 кг</p>
+        </div>
+        <div id="plastic-film">
+            <h3>Полиэтиленовые пленки (тип 4)</h3>
+            <p>Тонкий и гибкий пластик. Используется в полиэтиленовых пакетах, пищевой упаковке, пленке для защиты товаров.</p>
+            <p><strong>Как узнать:</strong> На изделии обозначена цифра 4 или LDPE.</p>
+            <p><strong>Проблема:</strong> Одна из самых загрязняющих окружающую среду пластмасс, так как легко попадает в природу.</p>
+            <p><strong>Цена за переработку:</strong> 1400 тг за 1 кг</p>
+        </div>
+    </div>
+
+    <!-- Синтез речи и скрытые элементы -->
+    <div id="audio-output" class="sr-only" role="region" aria-live="assertive" aria-label="Аудио вывод"></div>
+
+    <script src="script_new.js"></script>
+</body>
+</html>
